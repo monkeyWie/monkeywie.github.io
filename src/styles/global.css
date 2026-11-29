@@ -112,6 +112,10 @@ article img {
   }
 }
 
+article[data-image-border='none'] .prose img {
+  @apply border-0;
+}
+
 .prose {
   @apply text-base/7;
 

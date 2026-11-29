@@ -72,7 +72,11 @@ if (postData.tags && postData.tags.length > 0) {
   author={postData.author}
   tags={postData.tags}
 >
-  <article class="max-w-full py-7.5" data-pagefind-body>
+  <article
+    class="max-w-full py-7.5"
+    data-image-border={postData.imageBorder ? undefined : 'none'}
+    data-pagefind-body
+  >
     {
       postData.coverImage && (
         <Image

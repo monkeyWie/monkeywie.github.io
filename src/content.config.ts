@@ -20,6 +20,7 @@ const postsCollection = defineCollection({
         })
         .optional(),
       toc: z.boolean().optional().default(true),
+      imageBorder: z.boolean().optional().default(true),
     }),
 })
 
