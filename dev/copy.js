@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename)
 const postSlug = process.argv[2]
 
 if (!postSlug) {
-  console.error('请提供文章名称参数，例如：node pic.js xxx')
+  console.error('请提供文章名称参数，例如：npm run copy -- xxx')
   process.exit(1)
 }
 
@@ -48,20 +48,24 @@ try {
   process.exit(1)
 }
 
-// 匹配所有 <img> 标签中 src 以 /_astro/ 开头的 URL
+// public 目录的视频不经过 Astro 打包，复制时直接补全播放器、封面和备用链接。
+content = content.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, (video) =>
+  video.replace(/<(?:video|source|track|a)\b[^>]*>/gi, (tag) =>
+    tag.replace(
+      /(\s(?:src|poster|href)\s*=\s*)(["'])(\/(?!\/)[^"']*)\2/gi,
+      (_, attr, quote, url) => `${attr}${quote}${new URL(url, blogUrl).href}${quote}`,
+    ),
+  ),
+)
+
+// 只取正文中的图片，避免把页脚的二维码算进去。
+const article = htmlContent.match(/<article\b[^>]*data-pagefind-body[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? htmlContent
 const imgRegex = /<img[^>]+src=["'](\/_astro\/[^"']+)["'][^>]*>/g
 const astroUrls = []
 let match
 
-while ((match = imgRegex.exec(htmlContent)) !== null) {
+while ((match = imgRegex.exec(article)) !== null) {
   astroUrls.push(match[1])
-}
-
-if (astroUrls.length === 0) {
-  console.log('未找到任何 /_astro/ 图片链接')
-  console.log('原始内容已复制到剪贴板')
-  await copyToClipboard(content)
-  process.exit(0)
 }
 
 console.log(`找到 ${astroUrls.length} 个图片链接`)

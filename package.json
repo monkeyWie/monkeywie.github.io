@@ -11,7 +11,7 @@
     "astro": "astro",
     "format": "prettier --write .",
     "new": "node dev/new.js",
-    "pic": "node dev/pic.js"
+    "copy": "node dev/copy.js"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^6.3.6",
