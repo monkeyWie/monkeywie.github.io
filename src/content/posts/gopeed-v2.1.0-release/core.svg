@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="0 0 800 510" role="img" aria-labelledby="title desc">
+  <title id="title">浏览器扩展的两种连接方式</title>
+  <desc id="desc">本机通过桌面端的 FFI 调用 Go 内核，远程直接通过 HTTP API 调用服务器上的 Go 内核。</desc>
+  <defs>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 6 4 1 7" fill="none" stroke="#47647a" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#172f42;text-anchor:middle;font-size:22px;font-weight:600}
+      .label{font-size:18px;fill:#425e73;font-weight:500}
+      .line{fill:none;stroke:#47647a;stroke-width:2.3;marker-end:url(#end)}
+    </style>
+  </defs>
+  <rect width="800" height="510" rx="20" fill="#f5f8fb"/>
+  <rect x="262" y="22" width="276" height="60" rx="12" fill="#ddf6eb" stroke="#66b798"/>
+  <text x="400" y="60">Gopeed 浏览器扩展</text>
+  <path class="line" d="M330 82V133H220V180"/>
+  <path class="line" d="M470 82V133H615V180"/>
+  <text class="label" x="207" y="116">Native Messaging</text>
+  <text class="label" x="613" y="116">HTTP API</text>
+  <rect x="22" y="186" width="396" height="302" rx="16" fill="#fff" stroke="#88b4e7"/>
+  <rect x="452" y="186" width="326" height="302" rx="16" fill="#fff" stroke="#66b798"/>
+  <text x="220" y="225">本机 · Gopeed 桌面端</text>
+  <text x="615" y="225">远程 · Gopeed 服务端</text>
+  <rect x="42" y="248" width="166" height="50" rx="8" fill="#e1eeff"/>
+  <rect x="232" y="248" width="166" height="50" rx="8" fill="#e1eeff"/>
+  <text x="125" y="280" style="font-size:20px">请求转发</text>
+  <text x="315" y="280" style="font-size:20px">Flutter 界面</text>
+  <path class="line" d="M125 298v28"/>
+  <path class="line" d="M315 298v28"/>
+  <rect x="42" y="331" width="356" height="48" rx="8" fill="#eef3f8"/>
+  <text x="220" y="363">Gopeed API</text>
+  <rect x="472" y="248" width="286" height="131" rx="8" fill="#e4f7ef"/>
+  <text x="615" y="306">Gopeed API</text>
+  <text class="label" x="615" y="340">由服务器直接接收请求</text>
+  <path class="line" d="M220 379v40"/>
+  <text class="label" x="250" y="405">FFI</text>
+  <path class="line" d="M615 379v40"/>
+  <rect x="42" y="424" width="356" height="46" rx="8" fill="#15384b"/>
+  <rect x="472" y="424" width="286" height="46" rx="8" fill="#15384b"/>
+  <text x="220" y="455" style="fill:white">本机 Go 内核</text>
+  <text x="615" y="455" style="fill:white">服务器 Go 内核</text>
+</svg>
