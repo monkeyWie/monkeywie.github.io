@@ -8,13 +8,18 @@ tags:
   - gopeed
 ---
 
+import biliPoster from './gopeed-v2.1.0-release/bili.jpg'
+import biliMp4 from './gopeed-v2.1.0-release/bili.mp4'
+import gitPoster from './gopeed-v2.1.0-release/git.jpg'
+import gitMp4 from './gopeed-v2.1.0-release/git.mp4'
+import mcpPoster from './gopeed-v2.1.0-release/mcp.jpg'
+import mcpMp4 from './gopeed-v2.1.0-release/mcp.mp4'
+
 大家元旦快乐，Gopeed v2.1.0 发布了！
 
 [2.0.0](/posts/gopeed-v200-release) 发完本来准备修修 Bug，发个 2.0.1 的，结果在做浏览器扩展的过程中又冒出来不少有意思的想法，做着做着就都给加进去了，干脆直接跳到 2.1.0 了😂。
 
 一个多月的时间，合并了 **36 位贡献者的 113 个 PR**，下面挑几个我觉得比较实用的介绍一下。
-
-[官网下载](https://gopeed.com/zh#downloads) · [GitHub Release](https://github.com/GopeedLab/gopeed/releases/tag/v2.1.0)
 
 ---
 
@@ -22,7 +27,7 @@ tags:
 
 ### 把 Gopeed 的扩展能力带到浏览器里
 
-<video controls playsinline preload="none" width="1280" height="870" style="width:100%;height:auto;border-radius:8px" aria-label="B 站实操 · 从网页下载按钮选择分 P、弹幕和仅音频" poster="/gopeed-v2.1.0/bili.jpg" src="/gopeed-v2.1.0/bili.mp4"><a href="/gopeed-v2.1.0/bili.mp4">B 站实操 · 从网页下载按钮选择分 P、弹幕和仅音频</a></video>
+<p><video controls playsinline preload="none" width="1280" height="870" style="width:100%;height:auto;border-radius:8px" aria-label="B 站实操 · 从网页下载按钮选择分 P、弹幕和仅音频" poster={biliPoster.src} src={biliMp4}><a href={biliMp4}>B 站实操 · 从网页下载按钮选择分 P、弹幕和仅音频</a></video></p>
 
 之前专门做了个[扩展商店](/posts/gopeed-v192-release)，解决了用户不知道去哪找扩展的问题。然后又发现一个问题，扩展倒是装上了，很多人不知道怎么用。
 
@@ -42,7 +47,7 @@ tags:
 
 为了试下效果，我写了个 GitHub 仓库下载扩展，拿 [Gopeed](https://github.com/GopeedLab/gopeed) 自己的仓库跑了下。
 
-<video controls playsinline preload="none" width="1280" height="870" style="width:100%;height:auto;border-radius:8px" aria-label="GitHub 实操 · 按需展开 pkg/base 并下载两个 Go 源文件" poster="/gopeed-v2.1.0/git.jpg" src="/gopeed-v2.1.0/git.mp4"><a href="/gopeed-v2.1.0/git.mp4">GitHub 实操 · 按需展开 pkg/base 并下载两个 Go 源文件</a></video>
+<p><video controls playsinline preload="none" width="1280" height="870" style="width:100%;height:auto;border-radius:8px" aria-label="GitHub 实操 · 按需展开 pkg/base 并下载两个 Go 源文件" poster={gitPoster.src} src={gitMp4}><a href={gitMp4}>GitHub 实操 · 按需展开 pkg/base 并下载两个 Go 源文件</a></video></p>
 
 另外，这次还重新设计了浏览器扩展调用 Gopeed 内核的方式。现在浏览器扩展和客户端共用一套 API，**Gopeed 内核提供的所有能力，浏览器扩展都能调用了。**
 
@@ -54,7 +59,7 @@ tags:
 
 ### MCP 能力升级
 
-<video controls playsinline preload="none" width="1280" height="790" style="width:100%;height:auto;border-radius:8px" aria-label="ZCode 通过 Gopeed MCP 安装扩展并下载 B 站视频" poster="/gopeed-v2.1.0/mcp.jpg" src="/gopeed-v2.1.0/mcp.mp4"><a href="/gopeed-v2.1.0/mcp.mp4">ZCode 通过 Gopeed MCP 安装扩展并下载 B 站视频</a></video>
+<p><video controls playsinline preload="none" width="1280" height="790" style="width:100%;height:auto;border-radius:8px" aria-label="ZCode 通过 Gopeed MCP 安装扩展并下载 B 站视频" poster={mcpPoster.src} src={mcpMp4}><a href={mcpMp4}>ZCode 通过 Gopeed MCP 安装扩展并下载 B 站视频</a></video></p>
 
 上个版本接入 MCP 后，AI 已经能帮忙创建和管理下载任务了。这次又加了[安装、配置、更新和测试扩展](https://github.com/GopeedLab/gopeed/pull/1749)的功能。
 
@@ -181,10 +186,12 @@ ctx.res = {
 
 Gopeed 还没换，倒是我最近搓的另一个产品 **Goswarm** 已经用上了 NSGo。
 
-[上一篇](/posts/gopeed-v200-release)说要分享下我的 AI 工作流，提到我现在上下班路上，掏出手机就能给电脑上的 Agent 派活，顺便看看它改了哪些代码。用的就是 Goswarm。
+[上一篇](/posts/gopeed-v200-release)说要分享下我的 AI 工作流，提到我现在上下班路上，掏出手机就能给电脑上的 Agent 派活，顺便看看它改了哪些代码，用的就是我刚刚开源的多Agent编排工具： **Goswarm** 。
+
+![Goswarm](gopeed-v2.1.0-release/goswarm.png)
 
 本来是想用 AI 帮我维护开源项目，结果我又自己写了个工具来管理这帮 Agent，属于是左脚踩右脚螺旋上升了😂。
 
-接下来我会跟大家聊聊，我是怎么用 Goswarm 提高 AI 辅助开发效率的。感兴趣的小伙伴可以先玩玩。
+接下来我会跟大家聊聊，我是怎么用 Goswarm 提高 AI 辅助开发效率的，对AI感兴趣的小伙伴可以先体验看看。
 
 [goswarm.ai](https://goswarm.ai) · [GitHub 源码](https://github.com/monkeyWie/goswarm)

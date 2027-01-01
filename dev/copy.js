@@ -16,17 +16,20 @@ if (!postSlug) {
   process.exit(1)
 }
 
-// 构建本地 markdown 文件路径
-const mdPath = path.join(__dirname, '..', 'src', 'content', 'posts', `${postSlug}.md`)
+// 构建本地 markdown 文件路径，优先 .md，其次 .mdx
+const postsDir = path.join(__dirname, '..', 'src', 'content', 'posts')
+const mdPath = path.join(postsDir, `${postSlug}.md`)
+const mdxPath = path.join(postsDir, `${postSlug}.mdx`)
+const sourcePath = fs.existsSync(mdPath) ? mdPath : mdxPath
 
 // 检查文件是否存在
-if (!fs.existsSync(mdPath)) {
-  console.error(`文件不存在: ${mdPath}`)
+if (!fs.existsSync(sourcePath)) {
+  console.error(`文件不存在: ${mdPath}（也没有同名 .mdx）`)
   process.exit(1)
 }
 
 // 读取 markdown 文件内容
-let content = fs.readFileSync(mdPath, 'utf-8')
+let content = fs.readFileSync(sourcePath, 'utf-8')
 
 console.log(`正在处理文章: ${postSlug}`)
 
@@ -48,18 +51,31 @@ try {
   process.exit(1)
 }
 
-// public 目录的视频不经过 Astro 打包，复制时直接补全播放器、封面和备用链接。
-content = content.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, (video) =>
-  video.replace(/<(?:video|source|track|a)\b[^>]*>/gi, (tag) =>
-    tag.replace(
-      /(\s(?:src|poster|href)\s*=\s*)(["'])(\/(?!\/)[^"']*)\2/gi,
-      (_, attr, quote, url) => `${attr}${quote}${new URL(url, blogUrl).href}${quote}`,
-    ),
-  ),
-)
-
-// 只取正文中的图片，避免把页脚的二维码算进去。
+// 只取正文中的图片和视频，避免把页脚的二维码算进去。
 const article = htmlContent.match(/<article\b[^>]*data-pagefind-body[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? htmlContent
+
+// 视频地址以博客页面为准：.mdx 里视频是 import 进来的，源文件中只有变量名；
+// .md 里写的根路径也一并换成绝对地址。视频和属性都按名字一一对应。
+const videoRegex = /<video\b[^>]*>[\s\S]*?<\/video>/gi
+const urlAttrRegex = /\s(src|poster|href)\s*=\s*(\{[^}]*\}|"[^"]*"|'[^']*')/gi
+const sourceVideos = [...content.matchAll(videoRegex)]
+const siteVideos = [...article.matchAll(videoRegex)]
+if (sourceVideos.length !== siteVideos.length) {
+  console.warn(`警告: Markdown 视频(${sourceVideos.length})与博客视频(${siteVideos.length})数量不匹配`)
+}
+for (let i = sourceVideos.length - 1; i >= 0; i--) {
+  const urls = {}
+  for (const [, name, url] of (siteVideos[i]?.[0] ?? '').matchAll(/\s(src|poster|href)\s*=\s*"([^"]*)"/gi)) {
+    urls[name] ??= new URL(url, blogUrl).href
+  }
+  const next = sourceVideos[i][0].replace(urlAttrRegex, (attr, name, value) => {
+    if (urls[name]) return attr.replace(value, () => `"${urls[name]}"`)
+    // 页面上没找到这个视频时，退回只补全根路径的写法
+    return attr.replace(/^(\s(?:src|poster|href)\s*=\s*)(["'])(\/(?!\/)[^"']*)\2/i, (_, head, quote, url) => `${head}${quote}${new URL(url, blogUrl).href}${quote}`)
+  })
+  content = content.slice(0, sourceVideos[i].index) + next + content.slice(sourceVideos[i].index + sourceVideos[i][0].length)
+}
+
 const imgRegex = /<img[^>]+src=["'](\/_astro\/[^"']+)["'][^>]*>/g
 const astroUrls = []
 let match
